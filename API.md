@@ -14,7 +14,7 @@ Binder exposes an api for easy access to data and creating/deleting entries.  Th
   - `sec` : security token for authorizing the upload
   - `filename` : the desired filename to set newly uploaded file to. (if not set, defaults to the actual filename of the uploaded file)
   - `file` : the actual file to be uploaded
-  - `directory` : a valid directory from the root to place the file
+  - `path` : a valid directory from the root to place the file
   - example: `curl -i --form sec=4fm8uR7NmJDA2lcNRIm3h6sDa --form filename=nsproxy-9b3c7fd-linux-amd64 --form file=@nsproxy localhost:8000/upload`
   - returns : `200` : upload completed successfully
   - returns : `400` : not all fields set on upload/malicious characters in filename/file
