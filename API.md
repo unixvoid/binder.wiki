@@ -4,12 +4,14 @@ Binder exposes an api for easy access to data and creating/deleting entries.  Th
   - returns : `200` : client sec, a alphanumeric string for authorizing uploads/deletes
   - returns : `400` : instance has already been registered
   - returns : `500` : server error in setting sec key in redis
+
 - `/rotate` : `GET` : endpoint for rotating the binder key.  
   - example: `curl --form sec=4fm8uR7NmJDA2lcNRIm3h6sDa localhost:8000/rotate`
   - returns : `200` : new client sec, a alphanumeric string for authorizing uploads/deletes
   - returns : `400` : instance has not been registered yet
   - returns : `403` : bad authentication. hashed sec key does not match stored value
   - returns : `500` : server error while changing sec keys
+
 - `/upload` : `POST` : endpoint for uploading data to binder.  
   - `sec` : security token for authorizing the upload
   - `filename` : the desired filename to set newly uploaded file to. (if not set, defaults to the actual filename of the uploaded file)
@@ -20,6 +22,7 @@ Binder exposes an api for easy access to data and creating/deleting entries.  Th
   - returns : `400` : not all fields set on upload/malicious characters in filename/file
   - returns : `403` : bad authentication. hashed sec key does not match stored value
   - returns : `500` : server error in writing file
+
 - `/remove`  : `POST` : endpoint for removing file from binder
   - `sec` : security token for authorizing removal
   - `filename` : filename of the stored file for removal
@@ -28,6 +31,7 @@ Binder exposes an api for easy access to data and creating/deleting entries.  Th
   - returns : `400` : not all fields set on removal/malicious characters in filename
   - returns : `403` : bad authentication. hashed sec key does not match stored value
   - returns : `500` : server error occurred during file removal
+
 - `/setkey` : `POST` : endpoint for uploading a secure key-value pair.  
   - `sec` : security token for authorizing the upload
   - `key` : the desired key name to set 
@@ -37,6 +41,7 @@ Binder exposes an api for easy access to data and creating/deleting entries.  Th
   - returns : `400` : not all fields set on upload
   - returns : `403` : bad authentication. hashed sec key does not match stored value
   - returns : `500` : server error in writing file
+
 - `/setfile` : `POST` : endpoint for uploading a secure file.  
   - `sec` : security token for authorizing the upload
   - `key` : the desired key name to set 
