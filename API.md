@@ -51,3 +51,21 @@ Binder exposes an api for easy access to data and creating/deleting entries.  Th
   - returns : `400` : not all fields set on upload
   - returns : `403` : bad authentication. hashed sec key does not match stored value
   - returns : `500` : server error in writing file
+
+- `/getkey` : `POST` : endpoint for retrieving a secure key-value pair.  
+  - `sec` : security token for authorizing the upload
+  - `key` : the desired key name to retrieve 
+  - example: `curl -i -d sec=4fm8uR7NmJDA2lcNRIm3h6sDa -d key=customkey localhost:8000/getkey`
+  - returns : `200` : completed successfully
+  - returns : `400` : not all fields set
+  - returns : `403` : bad authentication. hashed sec key does not match stored value
+  - returns : `500` : server error in reading key
+
+- `/getfile` : `POST` : endpoint for retrieving a secure file.  
+  - `sec` : security token for authorizing the upload
+  - `key` : the desired key name to retrieve
+  - example: `curl -i -d sec=4fm8uR7NmJDA2lcNRIm3h6sDa -d key=customkey localhost:8000/getfile`
+  - returns : `200` : completed successfully
+  - returns : `400` : not all fields set
+  - returns : `403` : bad authentication. hashed sec key does not match stored value
+  - returns : `500` : server error in reading file
